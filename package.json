@@ -1,0 +1,29 @@
+{
+  "name": "paris-2024-retrospective",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "audit:mobile": "node scripts/audit.mjs",
+    "test:interactions": "node scripts/interactions.mjs",
+    "format": "prettier --write src scripts package.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "lighthouse": "^13.8.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "web-vitals": "^6.2.3"
+  }
+}

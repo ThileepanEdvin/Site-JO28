@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Paris 2024 · Aperçu local</title>
+    <link rel="icon" href="/flamme.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e6eaf2;
+        color: #fff;
+        font: 600 15px system-ui;
+      }
+      header {
+        background: #07132e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 12px;
+      }
+      select,
+      a {
+        color: inherit;
+        font: inherit;
+        border: 1px solid #6c7484;
+        padding: 9px 14px;
+        border-radius: 20px;
+        background: #07132e;
+        text-decoration: none;
+      }
+      a:hover,
+      select:hover {
+        color: #ffd15c;
+      }
+      main {
+        padding-block: 22px;
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+      }
+      iframe {
+        width: 390px;
+        max-width: 100%;
+        height: 844px;
+        border: 0;
+        box-shadow: 0 12px 45px #07132e35;
+        background: white;
+      }
+      p {
+        margin: 0 16px;
+        text-align: center;
+        color: #374764;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <label for="format">Aperçu local</label>
+      <select id="format">
+        <option value="320,640">320 × 640</option>
+        <option value="390,844" selected>390 × 844</option>
+        <option value="430,932">430 × 932</option>
+        <option value="768,1024">768 × 1 024</option>
+        <option value="844,390">844 × 390</option>
+      </select>
+      <a href="/">Pleine page</a>
+    </header>
+    <main>
+      <iframe src="/" title="Site Paris 2024 au format sélectionné"></iframe>
+      <p>
+        Cette vue reproduit les dimensions du navigateur dans la limite de la fenêtre disponible.
+      </p>
+    </main>
+    <script>
+      const frame = document.querySelector('iframe')
+      const select = document.querySelector('select')
+      select.onchange = () => {
+        const [width, height] = select.value.split(',')
+        frame.style.width = width + 'px'
+        frame.style.height = height + 'px'
+      }
+      select.onchange()
+    </script>
+  </body>
+</html>
