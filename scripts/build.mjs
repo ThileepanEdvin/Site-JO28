@@ -107,16 +107,15 @@ const aliases = {
 for (const [old, id] of Object.entries(aliases)) {
   await write(
     old + '.html',
-    `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${pages[id].title}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${id}.html"><a href="${id}.html">${pages[id].title}</a></html>`,
+    `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${pages[id].title}</title><link rel="icon" href="flamme.svg" type="image/svg+xml"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${id}.html"><a href="${id}.html">${pages[id].title}</a></html>`,
   )
 }
 // Le 404 de Pages peut être servi à plusieurs niveaux de profondeur.
 await write(
   '404.html',
   `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page introuvable | Paris 2024</title><style>body{display:grid;place-items:center;min-height:100vh;margin:0;background:#081631;color:white;font:18px system-ui;text-align:center}h1{font-size:clamp(2rem,7vw,5rem);margin:.35em}a{color:#ffce55}</style>
-<main>${flame}<p>PARIS 2024 · 404</p><h1>Page introuvable</h1><a href="/">Retour à l’accueil</a></main>
-<script>if(location.pathname.startsWith('/Site-JO28/'))document.querySelector('a').href='/Site-JO28/'</script></html>`,
+<title>Page introuvable | Paris 2024</title><link rel="icon" href="/Site-JO28/flamme.svg" type="image/svg+xml"><style>body{display:grid;place-items:center;min-height:100vh;margin:0;background:#081631;color:white;font:18px system-ui;text-align:center}h1{font-size:clamp(2rem,7vw,5rem);margin:.35em}a{color:#ffce55}</style>
+<main>${flame}<p>PARIS 2024 · 404</p><h1>Page introuvable</h1><a href="/Site-JO28/">Retour à l’accueil</a></main></html>`,
 )
 console.log(
   `${Object.keys(pages).length} pages, ${files.length} images et leurs variantes dans dist/`,
