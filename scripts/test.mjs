@@ -110,6 +110,26 @@ await inspect(async (browser, base) => {
       )
   }
   const go = (id) => page.goto(base + 'Site-JO28/' + id + '.html')
+  const loadImages = async () => {
+    const undecoded = await page.evaluate(async () => {
+      const images = [...document.querySelectorAll('img[src]')]
+      for (const image of images) image.loading = 'eager'
+      // Laisser Chromium sélectionner la ressource adaptée après un redimensionnement.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      const checks = await Promise.all(
+        images.map(async (image) => {
+          try {
+            await image.decode()
+            return null
+          } catch {
+            return image.currentSrc || image.src
+          }
+        }),
+      )
+      return checks.filter(Boolean)
+    })
+    for (const url of undecoded) failures.push('Image non décodée sur ' + page.url() + ' · ' + url)
+  }
   for (const id of Object.keys(pages)) {
     await go(id)
     await page.evaluate(() => document.fonts.ready)
@@ -130,28 +150,13 @@ await inspect(async (browser, base) => {
       check(!bad.length, `${id} ${w}px débordement ${bad}`)
       if ([390, 1440].includes(w)) {
         if (screenshots.includes(id)) {
-          await page.evaluate(() =>
-            Promise.all(
-              [...document.images]
-                .filter((el) => el.src)
-                .map((el) => {
-                  el.loading = 'eager'
-                  return el.decode().catch(() => {})
-                }),
-            ),
-          )
+          await loadImages()
           await page.screenshot({ path: `reports/${id}-${w}.png`, fullPage: true })
         }
         await scan(id + '-' + w)
       }
     }
-    await page.evaluate(async () => {
-      for (const el of document.images)
-        if (el.src) {
-          el.loading = 'eager'
-          await el.decode()
-        }
-    })
+    await loadImages()
   }
   for (const [name, source] of html.filter(([, doc]) => doc.includes('http-equiv="refresh"'))) {
     const target = source.match(/0;url=([^"]+)/)[1]
