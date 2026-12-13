@@ -1,0 +1,2 @@
+# Garder les octets du projet historique, y compris les fins de ligne.
+archives/projet-initial/** -text
