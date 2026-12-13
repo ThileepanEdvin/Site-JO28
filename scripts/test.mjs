@@ -67,7 +67,7 @@ const local = new Set(files.map((x) => x.replaceAll('\\', '/')))
 for (const [file, source] of html) {
   for (const [, url] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (url.startsWith('https://') || url === '/') continue
-    const [target, anchor] = url.split('#')
+    const [target, anchor] = url.replace(/^\/Site-JO28\//, '').split('#')
     if (target) check(local.has(target), file + ' → ' + url)
     if (anchor) check(docs[target || file]?.includes('id="' + anchor + '"'), file + ' → ' + url)
   }
@@ -90,7 +90,7 @@ await inspect(async (browser, base) => {
   page.setDefaultTimeout(5000)
   page.on('pageerror', (err) => failures.push(err.message))
   page.on('console', (m) => {
-    if (m.type() === 'error') failures.push(m.text())
+    if (m.type() === 'error') failures.push([m.text(), m.location().url || page.url()].join(' · '))
   })
   page.on('response', (r) => check(r.ok(), r.url() + ' ' + r.status()))
   page.on('request', (r) => check(r.url().startsWith(base), 'Requête externe ' + r.url()))
